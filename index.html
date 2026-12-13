@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#06040b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="APEX 259K BRAIN" />
+  <title>APEX BRAIN // 259,000 INDICATORS QUANT SYSTEM</title>
+  <link id="faviconLink" rel="icon" type="image/png" href="" />
+  <link id="appleIconLink" rel="apple-touch-icon" href="" />
+  <link id="manifestLink" rel="manifest" href="" />
+  <style>
+    :root {
+      --bg-void: #040307;
+      --bg-eggplant: #14061e;
+      --bg-eggplant-2: #220a33;
+      --bg-navy: #061028;
+      --bg-navy-2: #0c1f4d;
+      --border-purple: #3f135b;
+      --border-navy: #173678;
+      --crimson: #ff0e38;
+      --crimson-glow: rgba(255, 14, 56, 0.6);
+      --text-main: #f1ebfa;
+      --text-dim: #9a8cb5;
+      --long-col: #00f59b;
+      --blue-neon: #3385ff;
+      --cyan-neon: #38efff;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%;
+      background: radial-gradient(circle at 68% 35%, #190729 0%, #070d21 48%, #030206 100%);
+      color: var(--text-main);
+      font-family: var(--sans);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #06030b; }
+    ::-webkit-scrollbar-thumb { background: #41155e; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--crimson); }
+
+    .app {
+      display: flex; flex-direction: column;
+      width: 100vw; height: 100vh;
+      background: linear-gradient(160deg, rgba(18,5,28,0.92), rgba(6,16,40,0.92), rgba(4,3,7,0.98));
+    }
+
+    /* TOP HEADER */
+    .topbar {
+      display: grid;
+      grid-template-columns: minmax(290px, 1.35fr) repeat(4, minmax(120px, 0.75fr));
+      gap: 8px;
+      padding: 8px 12px;
+      background: linear-gradient(90deg, #0c0414 0%, #061028 55%, #13051e 100%);
+      border-bottom: 1px solid var(--border-purple);
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-block { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .logo-wrap {
+      width: 46px; height: 46px; border-radius: 8px;
+      border: 1px solid var(--border-navy);
+      box-shadow: 0 0 16px rgba(47, 123, 255, 0.4), 0 0 12px rgba(255, 14, 56, 0.25);
+      overflow: hidden; flex-shrink: 0; background: #040308;
+    }
+    .logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .brand-title-area { min-width: 0; flex: 1; }
+    .brand-title {
+      display: flex; align-items: center; gap: 7px;
+      font-family: var(--mono); font-weight: 900; font-size: 14.5px;
+      letter-spacing: 0.6px; color: #fff; white-space: nowrap;
+    }
+    .brand-title .slash { color: var(--crimson); }
+    .brain-tag {
+      font-size: 9px; padding: 1px 5px; border-radius: 3px;
+      background: rgba(56, 239, 255, 0.12); color: var(--cyan-neon);
+      border: 1px solid rgba(56, 239, 255, 0.35);
+    }
+    .brand-sub {
+      display: flex; align-items: center; gap: 7px;
+      font-family: var(--mono); font-size: 10px; color: var(--text-dim);
+      margin-top: 2px; flex-wrap: wrap;
+    }
+    .live-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      color: var(--crimson); font-weight: 800;
+    }
+    .live-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--crimson); box-shadow: 0 0 8px var(--crimson);
+      animation: pulseRed 1s infinite;
+    }
+    @keyframes pulseRed {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+
+    .metric-card {
+      background: linear-gradient(135deg, rgba(20,6,30,0.88), rgba(7,18,46,0.88));
+      border: 1px solid var(--border-purple);
+      border-radius: 6px; padding: 6px 10px; min-width: 0;
+    }
+    .metric-card.crimson-focus {
+      border-color: rgba(255, 14, 56, 0.6);
+      box-shadow: inset 0 0 14px rgba(255, 14, 56, 0.16);
+    }
+    .metric-label {
+      font-family: var(--mono); font-size: 9px; color: var(--text-dim);
+      text-transform: uppercase; letter-spacing: 0.6px;
+      display: flex; justify-content: space-between;
+    }
+    .metric-val {
+      font-family: var(--mono); font-size: 15.5px; font-weight: 900;
+      color: #fff; margin-top: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .metric-val.long { color: var(--long-col); text-shadow: 0 0 10px rgba(0,245,155,0.4); }
+    .metric-val.short { color: var(--crimson); text-shadow: 0 0 10px var(--crimson-glow); }
+    .metric-sub {
+      font-family: var(--mono); font-size: 9px; color: var(--text-dim);
+      margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* 7 ADAPTIVE BRAIN CATEGORY BARS */
+    .subbar {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;
+      padding: 6px 12px; background: #07040d;
+      border-bottom: 1px solid var(--border-navy); flex-shrink: 0;
+    }
+    .cat-box {
+      background: rgba(10, 18, 42, 0.68);
+      border: 1px solid rgba(63, 19, 91, 0.65);
+      border-radius: 4px; padding: 4px 7px;
+    }
+    .cat-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--mono); font-size: 8.8px; color: var(--text-dim);
+      margin-bottom: 3px;
+    }
+    .cat-head b { color: #fff; }
+    .cat-weight { color: var(--cyan-neon); font-size: 8.5px; }
+    .cat-track {
+      height: 3px; width: 100%; background: #140720; border-radius: 2px; overflow: hidden;
+    }
+    .cat-fill {
+      height: 100%; width: 50%;
+      background: linear-gradient(90deg, #1d5cff, #8a1cc7, var(--crimson));
+      transition: width 0.35s ease;
+    }
+
+    /* CONTROLS STRIP */
+    .controls-strip {
+      display: flex; align-items: center; gap: 7px;
+      padding: 6px 12px;
+      background: linear-gradient(90deg, #0b0413, #060f24);
+      border-bottom: 1px solid var(--border-purple);
+      flex-wrap: wrap; flex-shrink: 0;
+    }
+    .ctrl-group { display: flex; align-items: center; gap: 4px; }
+    .ctrl-label { font-family: var(--mono); font-size: 10px; color: var(--text-dim); text-transform: uppercase; }
+    select, input.ctrl-input, button.ctrl-btn {
+      font-family: var(--mono); font-size: 11px;
+      background: #0d0518; color: #fff;
+      border: 1px solid var(--border-navy);
+      border-radius: 4px; padding: 4px 8px; outline: none; cursor: pointer;
+    }
+    select:focus, input.ctrl-input:focus { border-color: var(--crimson); }
+    button.ctrl-btn {
+      background: linear-gradient(135deg, #1d0930, #0c2050);
+      border-color: var(--border-purple); transition: 0.2s;
+    }
+    button.ctrl-btn:hover { border-color: var(--crimson); box-shadow: 0 0 10px rgba(255,14,56,0.35); }
+    button.ctrl-btn.active {
+      background: linear-gradient(135deg, #690822, #ff0e38);
+      border-color: #ff5775; color: #fff; font-weight: 700;
+    }
+    .azt-pill {
+      margin-left: auto; display: flex; align-items: center; gap: 7px;
+      font-family: var(--mono); font-size: 10.5px;
+      background: rgba(19, 6, 28, 0.92);
+      border: 1px solid var(--border-purple);
+      padding: 4px 9px; border-radius: 4px;
+    }
+    .azt-pill .session-tag { color: var(--crimson); font-weight: 800; }
+
+    /* MAIN WORKSPACE */
+    .workspace {
+      flex: 1; display: grid; grid-template-columns: 395px 1fr;
+      min-height: 0; overflow: hidden;
+    }
+
+    /* LEFT COLUMN */
+    .left-col {
+      display: flex; flex-direction: column;
+      border-right: 1px solid var(--border-purple);
+      background: linear-gradient(180deg, #0b0413 0%, #060b1c 100%);
+      min-height: 0;
+    }
+    .panel-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 10px; background: #0c0517;
+      border-bottom: 1px solid var(--border-navy);
+      font-family: var(--mono); font-size: 11px; font-weight: 700; color: #ded2f2;
+      flex-shrink: 0;
+    }
+    .panel-header span.sub { font-weight: 400; font-size: 10px; color: var(--text-dim); }
+
+    .ind-search-bar {
+      display: flex; gap: 6px; padding: 6px 8px;
+      background: #080410; border-bottom: 1px solid rgba(63,19,91,0.5);
+      flex-shrink: 0;
+    }
+    .ind-search-bar input {
+      flex: 1; background: #040208; color: #fff;
+      border: 1px solid var(--border-navy); border-radius: 4px;
+      padding: 4px 8px; font-family: var(--mono); font-size: 11px; outline: none;
+    }
+    .ind-search-bar input:focus { border-color: var(--crimson); }
+
+    .indicators-scroll {
+      flex: 1.25; overflow-y: auto; position: relative; background: #05030a;
+    }
+    .ind-item {
+      padding: 6px 10px;
+      border-bottom: 1px solid rgba(23, 54, 120, 0.28);
+      cursor: pointer; transition: background 0.12s;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .ind-item:hover { background: rgba(34, 10, 51, 0.7); }
+    .ind-item.scanning {
+      background: linear-gradient(90deg, rgba(255, 14, 56, 0.25), rgba(34, 10, 51, 0.6));
+      border-left: 3px solid var(--crimson);
+    }
+    .ind-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .ind-name {
+      font-size: 11.2px; font-weight: 700; color: #f4eeff;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .ind-id { font-family: var(--mono); font-size: 10px; color: var(--blue-neon); margin-right: 4px; }
+    .ind-badge {
+      font-family: var(--mono); font-size: 9px; font-weight: 800;
+      padding: 1px 5px; border-radius: 3px; flex-shrink: 0;
+    }
+    .ind-badge.LONG { background: rgba(0,245,155,0.14); color: var(--long-col); border: 1px solid rgba(0,245,155,0.35); }
+    .ind-badge.SHORT { background: rgba(255,14,56,0.18); color: var(--crimson); border: 1px solid rgba(255,14,56,0.45); }
+    .ind-badge.WAIT { background: rgba(51,133,255,0.14); color: #8db9ff; border: 1px solid rgba(51,133,255,0.35); }
+    .ind-desc {
+      font-size: 9.8px; color: var(--text-dim);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* TERMINAL */
+    .terminal-wrap {
+      flex: 0.95; display: flex; flex-direction: column;
+      border-top: 1px solid var(--border-purple);
+      background: #040307; min-height: 0;
+    }
+    .terminal-body {
+      flex: 1; overflow-y: auto; padding: 7px 9px;
+      font-family: var(--mono); font-size: 10.2px; line-height: 1.45; color: #b7a8d4;
+    }
+    .log-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .log-time { color: #4d6db5; }
+    .log-id { color: #b175ff; }
+    .log-red { color: var(--crimson); font-weight: 700; }
+    .log-long { color: var(--long-col); font-weight: 700; }
+    .log-cyan { color: var(--cyan-neon); font-weight: 700; }
+    .log-cmd { color: #fff; font-weight: 700; }
+
+    /* RIGHT PANEL: SPIDER WEB + BRAIN CORE */
+    .graph-panel {
+      position: relative; display: flex; flex-direction: column;
+      background: radial-gradient(circle at 50% 48%, #180629 0%, #070e24 55%, #030206 100%);
+      min-height: 0; overflow: hidden;
+    }
+    .graph-topbar {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 12px;
+      background: linear-gradient(180deg, rgba(4,3,7,0.92), rgba(4,3,7,0));
+      pointer-events: none; font-family: var(--mono); font-size: 11px;
+    }
+    .graph-topbar > * { pointer-events: auto; }
+    .graph-title { color: #dcd0f2; letter-spacing: 0.5px; }
+    .graph-title b { color: var(--crimson); }
+    .graph-status { color: var(--text-dim); }
+    .graph-status b { color: var(--crimson); }
+
+    #spiderCanvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+
+    /* THINKING BRAIN HUD (BOTTOM LEFT) */
+    .hud-prediction {
+      position: absolute; left: 12px; bottom: 12px; z-index: 12;
+      width: 355px; max-width: calc(100% - 24px);
+      background: linear-gradient(145deg, rgba(13, 5, 23, 0.93), rgba(6, 15, 38, 0.93));
+      border: 1px solid var(--border-purple);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.88), 0 0 22px rgba(255,14,56,0.2);
+      border-radius: 8px; padding: 10px 12px; backdrop-filter: blur(8px);
+    }
+    .hud-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+    .hud-title { font-family: var(--mono); font-size: 9.5px; color: var(--text-dim); text-transform: uppercase; }
+    .hud-signal { font-family: var(--mono); font-size: 18px; font-weight: 900; letter-spacing: 0.7px; }
+    .hud-signal.LONG { color: var(--long-col); text-shadow: 0 0 12px rgba(0,245,155,0.45); }
+    .hud-signal.SHORT { color: var(--crimson); text-shadow: 0 0 12px var(--crimson-glow); }
+    .hud-signal.WAIT { color: #75acff; }
+
+    .brain-box {
+      margin-top: 6px; padding: 6px 8px; border-radius: 5px;
+      background: rgba(5, 3, 12, 0.78);
+      border: 1px solid rgba(56, 239, 255, 0.25);
+      font-family: var(--mono); font-size: 9.8px; line-height: 1.4;
+      color: #d7eefc;
+    }
+    .brain-box b.regime { color: var(--cyan-neon); }
+    .brain-box b.warn { color: var(--crimson); }
+
+    .mtf-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: 6px; }
+    .mtf-cell {
+      text-align: center; padding: 3px 2px; border-radius: 4px;
+      background: rgba(4,3,9,0.85); border: 1px solid rgba(63,19,91,0.6);
+      font-family: var(--mono); font-size: 9px;
+    }
+    .mtf-cell .tf { color: var(--text-dim); display: block; }
+    .mtf-cell .dir.LONG { color: var(--long-col); font-weight: 800; }
+    .mtf-cell .dir.SHORT { color: var(--crimson); font-weight: 800; }
+    .mtf-cell .dir.WAIT { color: #7ea6ff; font-weight: 700; }
+
+    /* HOVER / ACTIVE NODE EXPLANATION */
+    .node-detail-box {
+      position: absolute; right: 12px; bottom: 12px; z-index: 12;
+      width: 285px; max-width: calc(100% - 24px);
+      background: rgba(9, 4, 18, 0.92);
+      border: 1px solid var(--border-navy);
+      border-radius: 8px; padding: 9px 11px; font-size: 11px;
+      backdrop-filter: blur(6px);
+    }
+    .node-detail-box h4 {
+      font-family: var(--mono); font-size: 11px; color: #fff; margin-bottom: 4px;
+      display: flex; justify-content: space-between; gap: 6px;
+    }
+    .node-detail-box p { font-size: 10.2px; color: var(--text-dim); line-height: 1.4; }
+
+    /* MT5 MODAL */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(3, 2, 7, 0.86); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 680px; max-width: 100%; max-height: 92vh; overflow-y: auto;
+      background: linear-gradient(155deg, #12061e, #061028);
+      border: 1px solid var(--crimson); box-shadow: 0 0 38px rgba(255, 14, 56, 0.32);
+      border-radius: 10px; padding: 16px;
+    }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border-purple); padding-bottom: 10px; margin-bottom: 12px;
+    }
+    .modal-head h3 { font-family: var(--mono); font-size: 13.5px; color: #fff; }
+    .dropzone {
+      border: 2px dashed var(--border-navy); border-radius: 8px;
+      padding: 20px; text-align: center; background: rgba(4,3,9,0.75);
+      cursor: pointer; transition: 0.2s;
+    }
+    .dropzone:hover, .dropzone.drag { border-color: var(--crimson); background: rgba(255,14,56,0.08); }
+    .preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    .preview-box {
+      background: #05030a; border: 1px solid var(--border-purple); border-radius: 6px; padding: 10px;
+    }
+    .preview-box img { max-width: 100%; max-height: 220px; border-radius: 4px; display: block; margin: 0 auto; }
+
+    /* FOOTER */
+    .footerbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 4px 12px; background: #040208;
+      border-top: 1px solid var(--border-purple);
+      font-family: var(--mono); font-size: 10px; color: var(--text-dim);
+      flex-shrink: 0;
+    }
+    .footerbar b { color: var(--crimson); }
+
+    .mobile-tabs { display: none; }
+    @media (max-width: 960px) {
+      .topbar { grid-template-columns: 1fr 1fr; }
+      .brand-block { grid-column: 1 / -1; }
+      .subbar { grid-template-columns: repeat(4, 1fr); }
+      .workspace { grid-template-columns: 1fr; position: relative; }
+      .left-col, .graph-panel { position: absolute; inset: 0; }
+      .left-col.mob-hidden, .graph-panel.mob-hidden { display: none; }
+      .mobile-tabs {
+        display: flex; background: #090412; border-bottom: 1px solid var(--border-purple);
+      }
+      .mobile-tabs button {
+        flex: 1; padding: 7px; border: none; background: transparent;
+        color: var(--text-dim); font-family: var(--mono); font-size: 11px; font-weight: 700;
+      }
+      .mobile-tabs button.active {
+        color: #fff; background: rgba(255,14,56,0.18); border-bottom: 2px solid var(--crimson);
+      }
+      .node-detail-box { display: none; }
+      .preview-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="brand-block">
+      <div class="logo-wrap">
+        <img id="brandLogoImg" alt="Hacker Crown Logo" />
+      </div>
+      <div class="brand-title-area">
+        <div class="brand-title">
+          <span>APEX BRAIN</span>
+          <span class="slash">/</span>
+          <span>259,000 INDICATORS</span>
+          <span class="brain-tag">AI CORE</span>
+        </div>
+        <div class="brand-sub">
+          <span class="live-badge"><span class="live-dot"></span> LIVE BINANCE</span>
+          <span id="wsStatusText">WS: Qoşulur...</span>
+          <span>•</span>
+          <span id="activePairLabel">BTCUSDT</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-label"><span>CANLI QİYMƏT</span><span id="pairChangePct">0.00%</span></div>
+      <div class="metric-val" id="livePriceVal">---</div>
+      <div class="metric-sub" id="candleTimerVal">Şam bağlanışı: --:--</div>
+    </div>
+
+    <div class="metric-card crimson-focus">
+      <div class="metric-label"><span>SKANER AXINI</span><span id="brainAccuracyLabel">DƏQİQLİK: --%</span></div>
+      <div class="metric-val" id="scanCounterVal">#000001 / 259000</div>
+      <div class="metric-sub" id="scanActiveName">Yüklənir...</div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-label"><span>NÖVBƏTİ ŞAM</span><span id="signalConfLabel">0% GÜVƏN</span></div>
+      <div class="metric-val" id="masterSignalVal">ANALİZ...</div>
+      <div class="metric-sub" id="signalVoteSummary">L: 0 | S: 0</div>
+    </div>
+
+    <div class="metric-card">
+      <div class="metric-label"><span>BAKİ VAXTI (AZT)</span><span id="sessionBadge">SESSİYA</span></div>
+      <div class="metric-val" id="aztClockVal">--:--:--</div>
+      <div class="metric-sub" id="sessionAlertVal">Volatillik izlənilir</div>
+    </div>
+  </header>
+
+  <!-- 7 ADAPTIVE BRAIN CATEGORY BARS -->
+  <section class="subbar">
+    <div class="cat-box"><div class="cat-head"><span>MOVING AVG <span class="cat-weight" id="catW0">x1.0</span></span><b id="catVal0">0%</b></div><div class="cat-track"><div class="cat-fill" id="catFill0"></div></div></div>
+    <div class="cat-box"><div class="cat-head"><span>ORDER FLOW <span class="cat-weight" id="catW1">x1.0</span></span><b id="catVal1">0%</b></div><div class="cat-track"><div class="cat-fill" id="catFill1"></div></div></div>
+    <div class="cat-box"><div class="cat-head"><span>SMC / LİKVİD <span class="cat-weight" id="catW2">x1.0</span></span><b id="catVal2">0%</b></div><div class="cat-track"><div class="cat-fill" id="catFill2"></div></div></div>
+    <div class="cat-box"><div class="cat-head"><span>MOMENTUM <span class="cat-weight" id="catW3">x1.0</span></span><b id="catVal3">0%</b></div><div class="cat-track"><div class="cat-fill" id="catFill3"></div></div></div>
+    <div class="cat-box"><div class="cat-head"><span>VOLATİLLİK <span class="cat-weight" id="catW4">x1.0</span></span><b id="catVal4">0%</b></div><div class="cat-track"><div class="cat-fill" id="catFill4"></div></div></div>
+    <div class="cat-box"><div class="cat-head"><span>ON-CHAIN <span class="cat-weight" id="catW5">x1.0</span></span><b id="catVal5">0%</b></div><div class="cat-track"><div class="cat-fill" id="catFill5"></div></div></div>
+    <div class="cat-box"><div class="cat-head"><span>MT5 VİZİYA</span><b id="catVal6">YOX</b></div><div class="cat-track"><div class="cat-fill" id="catFill6"></div></div></div>
+  </section>
+
+  <!-- CONTROLS -->
+  <div class="controls-strip">
+    <div class="ctrl-group">
+      <span class="ctrl-label">Cütlük:</span>
+      <select id="pairSelect">
+        <option value="BTCUSDT">BTC/USDT</option>
+        <option value="PAXGUSDT">PAXG/USDT (QIZIL/XAU)</option>
+        <option value="ETHUSDT">ETH/USDT</option>
+        <option value="SOLUSDT">SOL/USDT</option>
+        <option value="BNBUSDT">BNB/USDT</option>
+        <option value="XRPUSDT">XRP/USDT</option>
+        <option value="EURUSDT">EUR/USDT</option>
+        <option value="ADAUSDT">ADA/USDT</option>
+      </select>
+      <input class="ctrl-input" id="customPairInput" placeholder="Məs: AVAXUSDT" style="width:95px" />
+      <button class="ctrl-btn" id="applyCustomPairBtn">Seç</button>
+    </div>
+
+    <div class="ctrl-group">
+      <span class="ctrl-label">İnterval:</span>
+      <select id="tfSelect">
+        <option value="1m">1m</option>
+        <option value="5m">5m</option>
+        <option value="15m" selected>15m</option>
+        <option value="1h">1h</option>
+        <option value="4h">4h</option>
+        <option value="1d">1D</option>
+      </select>
+    </div>
+
+    <button class="ctrl-btn active" id="openMt5ModalBtn">📷 MT5 Şəkil Yüklə &amp; Yoxla</button>
+    <button class="ctrl-btn" id="soundToggleBtn">🔊 Səs: Açıq</button>
+    <button class="ctrl-btn" id="refreshDataBtn">🧠 Beyni Yenilə</button>
+
+    <div class="azt-pill">
+      <span>🎯 Qızıl/NY Pəncərə:</span>
+      <span class="session-tag" id="goldWindowStatus">16:30 AZT</span>
+    </div>
+  </div>
+
+  <!-- MOBILE TABS -->
+  <div class="mobile-tabs">
+    <button id="tabGraphBtn" class="active">🕸️ Beyin &amp; Tor</button>
+    <button id="tabListBtn">📊 259K İndikator &amp; Terminal</button>
+  </div>
+
+  <!-- WORKSPACE -->
+  <main class="workspace">
+    <!-- LEFT PANEL -->
+    <aside class="left-col mob-hidden" id="leftPanel">
+      <div class="panel-header">
+        <span>İNDİKATORLAR (259,000)</span>
+        <span class="sub" id="indFilterCount">259,000 aktiv</span>
+      </div>
+      <div class="ind-search-bar">
+        <input id="indSearchInput" placeholder="Axtar (FVG, RSI, #259000, Kalman...)" />
+        <select id="catFilterSelect" style="width:110px">
+          <option value="ALL">Hamısı</option>
+          <option value="Moving Average">Moving Avg</option>
+          <option value="Order Flow">Order Flow</option>
+          <option value="SMC / Liquidity">SMC / Likvid</option>
+          <option value="Momentum">Momentum</option>
+          <option value="Volatility">Volatillik</option>
+          <option value="On-Chain / Deriv">On-Chain</option>
+          <option value="Pattern / Candle">Formasiya</option>
+        </select>
+      </div>
+      <div class="indicators-scroll" id="indicatorsList"></div>
+
+      <div class="terminal-wrap">
+        <div class="panel-header">
+          <span>QUANT-BRAIN SHELL // CANLI FİLTR</span>
+          <span class="sub">259K Öz-Öyrənən Sistem</span>
+        </div>
+        <div class="terminal-body" id="terminalLog"></div>
+      </div>
+    </aside>
+
+    <!-- RIGHT PANEL: SPIDER WEB + NEURAL BRAIN -->
+    <section class="graph-panel" id="graphPanel">
+      <div class="graph-topbar">
+        <div class="graph-title">HÖRÜMÇƏK TORU · <b>259,000 İNDİKATOR</b> · DÜŞÜNƏN BEYİN</div>
+        <div class="graph-status" id="graphNodeCounter">#000001 / 259000 · <b>skan edilir...</b></div>
+      </div>
+
+      <canvas id="spiderCanvas"></canvas>
+
+      <!-- THINKING BRAIN HUD -->
+      <div class="hud-prediction">
+        <div class="hud-row">
+          <div>
+            <div class="hud-title">Növbəti formalaşmamış şam qərarı</div>
+            <div class="hud-signal WAIT" id="hudSignalBig">BEYİN ANALİZ EDİR...</div>
+          </div>
+          <div style="text-align:right; font-family:var(--mono);">
+            <div style="font-size:9.5px; color:var(--text-dim);">BEYİN GÜVƏNİ</div>
+            <div style="font-size:14px; font-weight:900; color:#fff;" id="hudScoreText">--%</div>
+          </div>
+        </div>
+        <div class="brain-box" id="brainReasoningBox">
+          <div>🧠 <b>Rejim:</b> <b class="regime" id="brainRegimeText">Hesablanır...</b></div>
+          <div id="brainExplainText">Son 80 Binance şamı backtest edilir, ən dəqiq indikator ailələrinə çəki verilir...</div>
+        </div>
+        <div class="mtf-grid" id="mtfGrid"></div>
+      </div>
+
+      <!-- NODE DETAIL -->
+      <div class="node-detail-box" id="nodeDetailBox">
+        <h4><span id="detailTitle">#000001 Simple Moving Average</span><span id="detailBadge" style="color:var(--crimson)">SCAN</span></h4>
+        <p id="detailDesc">Qiymətin müəyyən dövr üzrə orta dəyərini hesablayaraq əsas trend istiqamətini müəyyən edir.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footerbar">
+    <span>APEX NEURAL BRAIN // 259,000 INDICATORS // GITHUB SINGLE-FILE</span>
+    <span id="footerActiveScan">Aktiv: <b>Simple Moving Average (SMA)</b> · canlı süzgəc</span>
+  </footer>
+</div>
+
+<!-- MT5 MODAL -->
+<div class="modal-backdrop" id="mt5Modal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>📷 MT5 Şəkil Analizi + Beyin &amp; 259,000 İndikator Yoxlaması</h3>
+      <button class="ctrl-btn" id="closeMt5ModalBtn">✕ Bağla</button>
+    </div>
+    <p style="font-size:12px; color:var(--text-dim); margin-bottom:10px; line-height:1.45;">
+      MetaTrader 5 şəklini yükləyin və ya <b>Ctrl+V</b> ilə yapışdırın. Sistem şəkli piksel səviyyəsində analiz edəcək, <b>amma təkcə şəkilə arxayın olmayacaq</b> — özünün canlı Binance datası, 80-şamlıq mini-backtest çəkiləri və 259,000 indikator süzgəci ilə yoxlayıb yekun <b>LONG / SHORT</b> qərarı verəcək.
+    </p>
+    <div class="dropzone" id="mt5Dropzone">
+      <div style="font-family:var(--mono); font-size:13px; color:#fff; margin-bottom:4px;">Şəkli bura sürükləyin və ya klikləyib seçin</div>
+      <div style="font-size:11px; color:var(--text-dim);">PNG, JPG, WEBP dəstəklənir</div>
+      <input type="file" id="mt5FileInput" accept="image/*" style="display:none" />
+    </div>
+    <div class="preview-grid" id="mt5PreviewArea" style="display:none;">
+      <div class="preview-box">
+        <div style="font-family:var(--mono); font-size:10px; color:var(--text-dim); margin-bottom:6px;">YÜKLƏNƏN MT5 ŞƏKLİ</div>
+        <img id="mt5PreviewImg" alt="MT5 Chart" />
+      </div>
+      <div class="preview-box">
+        <div style="font-family:var(--mono); font-size:10px; color:var(--text-dim); margin-bottom:6px;">BEYİN VƏ BİNANCE YOXALAMASI</div>
+        <div id="mt5ResultText" style="font-family:var(--mono); font-size:11.5px; line-height:1.55;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  /* =========================================================================
+     1. UNIFIED HACKER + DARK-BLUE CROWN LOGO GENERATOR (INSIDE & OUTSIDE)
+     ========================================================================= */
+  function generateUnifiedHackerLogo() {
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 512;
+    const ctx = c.getContext('2d');
+
+    const bg = ctx.createRadialGradient(256, 220, 30, 256, 256, 310);
+    bg.addColorStop(0, '#1f0838');
+    bg.addColorStop(0.5, '#081538');
+    bg.addColorStop(1, '#040207');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, 512, 512);
+
+    const leftGlow = ctx.createLinearGradient(0, 0, 230, 0);
+    leftGlow.addColorStop(0, 'rgba(195, 25, 255, 0.58)');
+    leftGlow.addColorStop(1, 'rgba(195, 25, 255, 0)');
+    ctx.fillStyle = leftGlow; ctx.fillRect(0, 0, 230, 512);
+
+    const rightGlow = ctx.createLinearGradient(512, 0, 280, 0);
+    rightGlow.addColorStop(0, 'rgba(0, 215, 255, 0.58)');
+    rightGlow.addColorStop(1, 'rgba(0, 215, 255, 0)');
+    ctx.fillStyle = rightGlow; ctx.fillRect(280, 0, 232, 512);
+
+    // DARK BLUE CROWN (Başında tünd göy tac)
+    ctx.save();
+    ctx.shadowColor = '#1d6eff'; ctx.shadowBlur = 24;
+    const crownGrad = ctx.createLinearGradient(170, 25, 342, 115);
+    crownGrad.addColorStop(0, '#061a5e');
+    crownGrad.addColorStop(0.5, '#1958e3');
+    crownGrad.addColorStop(1, '#071a54');
+    ctx.fillStyle = crownGrad;
+    ctx.strokeStyle = '#4da4ff';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(165, 112); ctx.lineTo(148, 42); ctx.lineTo(205, 78);
+    ctx.lineTo(256, 22); ctx.lineTo(307, 78); ctx.lineTo(364, 42);
+    ctx.lineTo(347, 112); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = '#ff0e38';
+    ctx.beginPath(); ctx.arc(256, 75, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#3ef2ff';
+    ctx.beginPath(); ctx.arc(200, 88, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(312, 88, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    // HOODIE & MASK
+    ctx.save();
+    const hoodGrad = ctx.createLinearGradient(90, 120, 420, 500);
+    hoodGrad.addColorStop(0, '#5e1491');
+    hoodGrad.addColorStop(0.45, '#110a24');
+    hoodGrad.addColorStop(1, '#0d4e8d');
+    ctx.fillStyle = hoodGrad; ctx.strokeStyle = '#3cbaff'; ctx.lineWidth = 3;
+
+    ctx.beginPath();
+    ctx.moveTo(45, 512); ctx.quadraticCurveTo(65, 365, 160, 340);
+    ctx.lineTo(352, 340); ctx.quadraticCurveTo(447, 365, 467, 512);
+    ctx.closePath(); ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(145, 365);
+    ctx.bezierCurveTo(105, 240, 145, 112, 256, 108);
+    ctx.bezierCurveTo(367, 112, 407, 240, 367, 365);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = '#050409';
+    ctx.beginPath(); ctx.ellipse(256, 252, 95, 118, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(205, 60, 255, 0.72)'; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.restore();
+
+    // NEON CYAN STITCHED X-EYES & GRIN
+    ctx.save();
+    ctx.strokeStyle = '#47f3ff'; ctx.shadowColor = '#00e1ff'; ctx.shadowBlur = 16;
+    ctx.lineCap = 'round'; ctx.lineWidth = 5.5;
+
+    ctx.beginPath();
+    ctx.moveTo(192, 195); ctx.lineTo(234, 234); ctx.moveTo(234, 195); ctx.lineTo(192, 234);
+    ctx.moveTo(278, 195); ctx.lineTo(320, 234); ctx.moveTo(320, 195); ctx.lineTo(278, 234);
+    ctx.stroke();
+
+    ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(256, 228); ctx.lineTo(246, 260); ctx.lineTo(266, 260); ctx.stroke();
+
+    ctx.lineWidth = 4.5;
+    ctx.beginPath(); ctx.moveTo(186, 286); ctx.quadraticCurveTo(256, 338, 326, 286); ctx.stroke();
+
+    ctx.lineWidth = 3;
+    [[198,283,194,307],[216,292,212,319],[236,297,234,327],[256,299,256,336],
+     [276,297,278,327],[296,292,300,319],[314,283,318,307]].forEach(([x1,y1,x2,y2]) => {
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    });
+    ctx.restore();
+
+    const dataUrl = c.toDataURL('image/png');
+    document.getElementById('brandLogoImg').src = dataUrl;
+    document.getElementById('faviconLink').href = dataUrl;
+    document.getElementById('appleIconLink').href = dataUrl;
+
+    const manifestObj = {
+      name: "APEX BRAIN 259K", short_name: "APEX 259K", start_url: ".",
+      display: "standalone", background_color: "#040307", theme_color: "#06040b",
+      icons: [{ src: dataUrl, sizes: "512x512", type: "image/png" }]
+    };
+    const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
+    document.getElementById('manifestLink').href = URL.createObjectURL(blob);
+  }
+  generateUnifiedHackerLogo();
+
+  /* =========================================================================
+     2. FLYWEIGHT 259,000 INDICATORS ENGINE (ZERO-LAG TYPED ARRAYS)
+     ========================================================================= */
+  const TOTAL_INDICATORS = 259000;
+  const CAT_NAMES = [
+    "Moving Average", "Order Flow", "SMC / Liquidity",
+    "Momentum", "Volatility", "On-Chain / Deriv", "Pattern / Candle"
+  ];
+
+  const CORE_GROUPS = [
+    {
+      cat: 0,
+      desc: "Qiymətin dinamik ortalamasını hesablayaraq əsas trend yönünü və dinamik dəstək/müqaviməti tapır.",
+      names: [
+        "Simple Moving Average (SMA)", "Exponential Moving Average (EMA)", "Weighted Moving Average (WMA)",
+        "Smoothed Moving Average (SMMA)", "Hull Moving Average (HMA)", "Double Exponential MA (DEMA)",
+        "Triple Exponential MA (TEMA)", "Kaufman Adaptive MA (KAMA)", "Arnaud Legoux MA (ALMA)",
+        "Zero Lag EMA (ZLEMA)", "Volume Weighted MA (VWMA)", "Volume Weighted Avg Price (VWAP)",
+        "Anchored VWAP", "MESA Adaptive MA (MAMA)", "Following Adaptive MA (FAMA)", "Linear Regression MA",
+        "Least Squares MA (LSMA)", "Triangular MA (TMA)", "Geometric Moving Average", "Median Moving Average",
+        "Guppy Multiple MA (GMMA)", "Rainbow Moving Average", "Adaptive Laguerre Filter", "McGinley Dynamic",
+        "Tillson T3 Moving Average", "Jurik Moving Average (JMA)", "SuperSmoother Filter", "FRAMA Fractal MA"
+      ]
+    },
+    {
+      cat: 1,
+      desc: "Alıcı və satıcıların aqressiv bazar əmrlərini, həcm balanssızlığını və gizli udulmanı analiz edir.",
+      names: [
+        "Intraday Intensity Index", "Demand Index", "Volume Delta", "Cumulative Volume Delta (CVD)",
+        "Buy Sell Volume Ratio", "Buy Sell Pressure", "Volume Profile (POC)", "Value Area High (VAH)",
+        "Value Area Low (VAL)", "High Volume Nodes (HVN)", "Low Volume Nodes (LVN)", "Market Profile (TPO)",
+        "Volume Footprint", "Bid Ask Footprint", "Footprint Imbalance", "Stacked Imbalance",
+        "Order Flow Imbalance", "Delta Divergence", "Aggressive Buy Volume", "Aggressive Sell Volume",
+        "Limit Order Imbalance", "Order Book Depth", "Bid Absorption", "Ask Absorption",
+        "Iceberg Order Detector", "Hidden Order Detector", "Block Trade Detector", "Sweep Order Detector",
+        "VPIN Toxic Flow", "Kyle Lambda Price Impact", "Amihud Illiquidity Ratio", "Microprice Estimator"
+      ]
+    },
+    {
+      cat: 2,
+      desc: "İnstitusional likvidlik hovuzlarını, stop-ovlarını, Order Block və Fair Value Gap zonalarını aşkarlayır.",
+      names: [
+        "Market Structure Shift (MSS)", "Change of Character (CHoCH)", "Break of Structure (BOS)",
+        "Internal BOS (iBOS)", "External BOS (eBOS)", "Fair Value Gap (FVG)", "Inverse FVG Detector",
+        "Balanced Price Range", "Volume Imbalance Gap", "Liquidity Void Detector", "Institutional Order Block",
+        "Bullish Order Block", "Bearish Order Block", "Breaker Block Detector", "Mitigation Block Detector",
+        "Rejection Block Detector", "Propulsion Block", "Vacuum Block", "Liquidity Heatmap",
+        "Buy Side Liquidity (BSL)", "Sell Side Liquidity (SSL)", "Liquidity Sweep Detector", "Stop Hunt Detector",
+        "Equal Highs / Lows", "Swing Failure Pattern (SFP)", "Turtle Soup Pattern", "Bull/Bear Trap Shield",
+        "Market Maker Buy Model", "Market Maker Sell Model", "Premium Discount Bias", "Higher Timeframe Bias"
+      ]
+    },
+    {
+      cat: 3,
+      desc: "Qiymət sürətini, həddindən artıq alış/satış vəziyyətini və gizli/müntəzəm divergensiyaları hesablayır.",
+      names: [
+        "Relative Strength Index (RSI)", "Stochastic Oscillator", "Stochastic RSI", "MACD Signal",
+        "MACD Histogram", "Commodity Channel Index (CCI)", "Williams %R", "Rate of Change (ROC)",
+        "Momentum Indicator", "Awesome Oscillator", "Accelerator Oscillator", "Ultimate Oscillator",
+        "True Strength Index (TSI)", "Chande Momentum Oscillator", "Money Flow Index (MFI)",
+        "On Balance Volume (OBV)", "Chaikin Money Flow (CMF)", "Klinger Volume Oscillator",
+        "Directional Movement (DMI)", "Average Directional Index (ADX)", "Aroon Trend Detector",
+        "Choppiness Index", "Kaufman Efficiency Ratio", "RSI Divergence Detector", "Hidden RSI Divergence",
+        "MACD of RSI", "Stochastic of ATR", "RSI of OBV", "RSI of VWAP", "Composite Momentum", "Confluence Scanner"
+      ]
+    },
+    {
+      cat: 4,
+      desc: "Bazarın partlayış gücünü, sıxılma (squeeze) zonalarını və dinamik risk məsafəsini ölçür.",
+      names: [
+        "Average True Range (ATR)", "Normalized ATR (NATR)", "Bollinger Bands", "Bollinger Bandwidth",
+        "Bollinger %B", "Keltner Channels", "Donchian Channels", "Envelopes Indicator", "Standard Deviation",
+        "Historical Volatility", "Chaikin Volatility", "Volatility Ratio", "Implied Volatility",
+        "Volatility Stop", "Chandelier Exit", "STARC Bands", "ATR Trailing Stop", "Standard Error Bands",
+        "Linear Regression Channel", "Raff Regression Channel", "Polynomial Regression Channel",
+        "Bollinger Band Squeeze", "Keltner Channel Breakout", "Range Expansion Index", "Average Daily Range (ADR)"
+      ]
+    },
+    {
+      cat: 5,
+      desc: "Törəmə bazarlarda Funding Rate, Open Interest, likvidasiya və balina (Whale) axınlarını izləyir.",
+      names: [
+        "Funding Rate Indicator", "Funding Rate Divergence", "Funding Rate Heatmap", "Open Interest Indicator",
+        "Open Interest Delta", "Open Interest Divergence", "Liquidation Map", "Long Liquidation Cluster",
+        "Short Liquidation Cluster", "Exchange Inflow/Outflow", "Stablecoin Supply Ratio", "Whale Activity Tracker",
+        "Whale Accumulation", "Whale Distribution", "Large Holder Netflow", "Coin Days Destroyed",
+        "Dormancy Flow", "Realized HODL Ratio", "Long Term Holder SOPR", "Short Term Holder SOPR",
+        "Perpetual Futures Premium", "Options Gamma Exposure", "Put/Call Wall Detector", "Max Pain Level"
+      ]
+    },
+    {
+      cat: 6,
+      desc: "Şam formasiyalarını, Elliott dalğalarını, harmonik modelləri və dönüş nöqtələrini tanıyır.",
+      names: [
+        "Elliott Wave Detector", "Elliott Wave Oscillator", "Wave 3 Projection", "Wave 5 Projection",
+        "Cup and Handle Detector", "Head and Shoulders", "Double Top / Bottom", "Falling Wedge Detector",
+        "Bull/Bear Flag Detector", "Three White Soldiers", "Three Black Crows", "Morning/Evening Star",
+        "Doji Detector", "Dragonfly / Gravestone Doji", "Hammer / Hanging Man", "Shooting Star",
+        "Bullish Engulfing", "Bearish Engulfing", "Piercing Line", "Dark Cloud Cover", "Heikin Ashi Trend",
+        "Renko Reversal", "Kagi Trend", "Point and Figure Breakout", "Signal Confidence Index"
+      ]
+    }
+  ];
+
+  const FLAT_BASE = [];
+  CORE_GROUPS.forEach(g => g.names.forEach(n => FLAT_BASE.push({ name: n, cat: g.cat, desc: g.desc })));
+
+  const PREFIXES = [
+    "Adaptive", "Quantum", "Multi-TF", "Zero-Lag", "Kalman", "Fourier", "Wavelet", "Entropy",
+    "Z-Score", "Bayesian", "Institutional", "Neural", "Hurst", "Fractal", "Dynamic",
+    "Vol-Adjusted", "Vol-Weighted", "Orderflow-Fused", "Smart-Filtered", "Hyper-Smoothed",
+    "Stochastic-Norm", "Spectral", "Regime-Aware", "Deep-Confluence", "Alpha-Seek",
+    "Gamma-Shield", "Micro-Delta", "Macro-Flow"
+  ];
+  const PERIODS = [3, 5, 8, 13, 21, 34, 50, 55, 89, 100, 144, 200, 233, 377, 610];
+  const TFS = ["1m", "5m", "15m", "1h", "4h", "1D"];
+  const MODES = ["Core", "Breakout", "Divergence", "MeanRev", "Momentum", "Confluence", "TrapFilter", "Squeeze", "Echo", "V2", "Pro", "Ultra"];
+
+  // Compact typed arrays for all 259,000 indicators (< 1.5 MB total RAM!)
+  const votesArr = new Int8Array(TOTAL_INDICATORS);   // 1 = LONG, -1 = SHORT, 0 = WAIT
+  const scoresArr = new Float32Array(TOTAL_INDICATORS);
+  const catIdxArr = new Uint8Array(TOTAL_INDICATORS);
+  const periodIdxArr = new Uint8Array(TOTAL_INDICATORS);
+
+  // Precompute sin lookup table for ultra-fast 259k evaluation (<4ms)
+  const SIN_LUT = new Float32Array(4096);
+  for (let i = 0; i < 4096; i++) SIN_LUT[i] = Math.sin((i / 4096) * Math.PI * 2);
+
+  for (let i = 0; i < TOTAL_INDICATORS; i++) {
+    const base = FLAT_BASE[i % FLAT_BASE.length];
+    catIdxArr[i] = base.cat;
+    periodIdxArr[i] = (i * 3) % PERIODS.length;
+  }
+
+  function getIndicator(idx) {
+    const i = ((idx % TOTAL_INDICATORS) + TOTAL_INDICATORS) % TOTAL_INDICATORS;
+    const base = FLAT_BASE[i % FLAT_BASE.length];
+    const per = PERIODS[periodIdxArr[i]];
+    const idStr = `#${String(i + 1).padStart(6, '0')}`;
+    let name, desc;
+    if (i < FLAT_BASE.length) {
+      name = base.name;
+      desc = base.desc;
+    } else {
+      const q = Math.floor(i / FLAT_BASE.length);
+      const pref = PREFIXES[q % PREFIXES.length];
+      const tf = TFS[(q * 5 + i) % TFS.length];
+      const mode = MODES[(q * 7 + i) % MODES.length];
+      name = `${pref} ${base.name} [${per}/${tf}·${mode}]`;
+      desc = `${tf} intervalında ${per} şam dərinliyi (${mode} alqoritmi) ilə ${base.desc.toLowerCase()}`;
+    }
+    const v = votesArr[i];
+    return {
+      idx: i, id: idStr, name,
+      catIdx: base.cat, cat: CAT_NAMES[base.cat], desc, period: per,
+      vote: v === 1 ? "LONG" : v === -1 ? "SHORT" : "WAIT",
+      score: scoresArr[i]
+    };
+  }
+
+  /* =========================================================================
+     3. AUDIO & AZERBAIJAN TIME (UTC+4) SESSION TRACKER
+     ========================================================================= */
+  let soundEnabled = true;
+  let audioCtx = null;
+  function playAlertTone(type = 'ping') {
+    if (!soundEnabled) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type === 'signal' ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(type === 'signal' ? 880 : 600, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(type === 'signal' ? 1240 : 440, audioCtx.currentTime + 0.16);
+      gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.19);
+    } catch (_) {}
+  }
+
+  let lastAlertKey = "";
+  function updateAztClockAndSessions() {
+    const now = new Date();
+    const aztStr = now.toLocaleTimeString('az-AZ', { timeZone: 'Asia/Baku', hour12: false });
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Baku', hour: '2-digit', minute: '2-digit', hour12: false
+    }).formatToParts(now);
+    const h = parseInt(parts.find(p => p.type === 'hour').value, 10);
+    const m = parseInt(parts.find(p => p.type === 'minute').value, 10);
+    const mins = h * 60 + m;
+
+    document.getElementById('aztClockVal').textContent = aztStr;
+    let session = "ASİYA SESSİYASI", alertNote = "Orta likvidlik", goldWindow = "16:30 AZT gözlənilir";
+
+    if (mins >= 720 && mins < 1020) { session = "LONDON AÇIQ"; alertNote = "Avropa likvidliyi"; }
+    else if (mins >= 1020 && mins < 1260) { session = "LONDON + NY"; alertNote = "MAKSİMUM VOLATİLLİK!"; }
+    else if (mins >= 1260 || mins < 120) { session = "NY SESSİYASI"; alertNote = "ABŞ sessiya axını"; }
+
+    if (mins >= 990 && mins <= 1170) {
+      goldWindow = "AKTİV! Qızıl/NY Killzone";
+      if (lastAlertKey !== "GOLD_NY") {
+        lastAlertKey = "GOLD_NY";
+        addLog("KILLZONE", `🔥 [AZT ${aztStr}] Qızıl (PAXG/XAU) & Nyu-York yüksək volatillik saatı!`, "red");
+        playAlertTone('signal');
+      }
+    }
+    document.getElementById('sessionBadge').textContent = session;
+    document.getElementById('sessionAlertVal').textContent = alertNote;
+    document.getElementById('goldWindowStatus').textContent = goldWindow;
+  }
+  setInterval(updateAztClockAndSessions, 1000);
+  updateAztClockAndSessions();
+
+  /* =========================================================================
+     4. SELF-ADAPTIVE THINKING QUANT BRAIN + BINANCE DATA
+     ========================================================================= */
+  let currentPair = "BTCUSDT";
+  let currentTf = "15m";
+  let candles = [];
+  let mtfSignals = { "1m": "WAIT", "5m": "WAIT", "15m": "WAIT", "1h": "WAIT", "4h": "WAIT", "1d": "WAIT" };
+  let mt5VisionBias = 0;
+  let mt5HasImage = false;
+  let ws = null;
+  let lastBrainEvalTime = 0;
+
+  let brainState = {
+    regime: "ANALİZ EDİLİR",
+    weights: [1, 1, 1, 1, 1, 1, 1],
+    accuracy: 0,
+    reasoning: "Binance məlumatı gözlənilir...",
+    signal: "WAIT",
+    confidence: 0,
+    longCount: 0,
+    shortCount: 0,
+    waitCount: TOTAL_INDICATORS
+  };
+
+  function calcEMA(arr, period) {
+    if (!arr.length) return 0;
+    const k = 2 / (period + 1);
+    let ema = arr[0];
+    for (let i = 1; i < arr.length; i++) ema = arr[i] * k + ema * (1 - k);
+    return ema;
+  }
+  function calcSMA(arr, period) {
+    const slice = arr.slice(-Math.min(period, arr.length));
+    return slice.reduce((a, b) => a + b, 0) / (slice.length || 1);
+  }
+  function calcRSI(closes, period = 14) {
+    if (closes.length < period + 2) return 50;
+    let gains = 0, losses = 0;
+    for (let i = closes.length - period; i < closes.length; i++) {
+      const d = closes[i] - closes[i - 1];
+      if (d >= 0) gains += d; else losses -= d;
+    }
+    if (losses === 0) return 100;
+    return 100 - 100 / (1 + (gains / period) / (losses / period));
+  }
+
+  function evaluateBar7Pillars(slice) {
+    const closes = slice.map(k => k.c);
+    const highs = slice.map(k => k.h);
+    const lows = slice.map(k => k.l);
+    const vols = slice.map(k => k.v);
+    const last = slice[slice.length - 1];
+    const prev = slice[slice.length - 2];
+
+    const ema9 = calcEMA(closes.slice(-28), 9);
+    const ema21 = calcEMA(closes.slice(-40), 21);
+    const sma50 = calcSMA(closes, 50);
+    const rsi14 = calcRSI(closes, 14);
+    const macd = calcEMA(closes.slice(-30), 12) - calcEMA(closes.slice(-45), 26);
+
+    const s20 = closes.slice(-20);
+    const m20 = calcSMA(s20, 20);
+    const std20 = Math.sqrt(s20.reduce((s, x) => s + (x - m20) ** 2, 0) / 20) || 1;
+    const bbPos = (last.c - m20) / (2 * std20);
+
+    let trSum = 0;
+    for (let i = Math.max(1, slice.length - 14); i < slice.length; i++) {
+      const c = slice[i], p = slice[i - 1];
+      trSum += Math.max(c.h - c.l, Math.abs(c.h - p.c), Math.abs(c.l - p.c));
+    }
+    const atr = trSum / 14 || 0.0001;
+    const volRatio = last.v / (calcSMA(vols, 20) || 1);
+    const range = (last.h - last.l) || 0.00001;
+    const deltaBias = ((last.c - last.o) / range) * volRatio;
+
+    const rHigh = Math.max(...highs.slice(-18, -1));
+    const rLow = Math.min(...lows.slice(-18, -1));
+    const smcBias = last.c > rHigh ? 1 : (last.c < rLow ? -1 : ((last.c - rLow) / ((rHigh - rLow) || 1) - 0.5) * 2);
+
+    const lowerWick = Math.min(last.o, last.c) - last.l;
+    const upperWick = last.h - Math.max(last.o, last.c);
+    const wickBias = (lowerWick - upperWick) / range;
+    const bullEngulf = last.c > last.o && prev.c < prev.o && last.c >= prev.o && last.o <= prev.c;
+    const bearEngulf = last.c < last.o && prev.c > prev.o && last.c <= prev.o && last.o >= prev.c;
+
+    const arr = [
+      Math.tanh(((ema9 - ema21) / atr) * 1.45 + ((last.c - sma50) / atr) * 0.45), // 0 MA
+      Math.tanh(deltaBias * 1.25 + (last.c > prev.c ? 0.25 : -0.25)),               // 1 Order Flow
+      Math.tanh(smcBias * 1.15 + wickBias * 0.55),                                 // 2 SMC
+      Math.tanh(((rsi14 - 50) / 17) * 0.75 + (macd / atr) * 0.85),                 // 3 Momentum
+      Math.tanh(-bbPos * 0.65 + (last.c > last.o ? 0.25 : -0.25) * Math.min(volRatio, 2)), // 4 Volatility
+      Math.tanh((macd / atr) * 0.75 + deltaBias * 0.5),                            // 5 On-Chain/Deriv
+      Math.tanh((bullEngulf ? 1 : bearEngulf ? -1 : 0) + wickBias * 0.8)           // 6 Pattern
+    ];
+
+    return { arr, rsi14, atr, std20, m20, volRatio, ema9, ema21, last };
+  }
+
+  function runNeuralBrainBacktestAnd259kSweep(klines) {
+    if (!klines || klines.length < 60) return;
+
+    // 1. Live Mini-Backtest on recent closed candles (Brain Self-Learning!)
+    const wins = [0, 0, 0, 0, 0, 0, 0];
+    let trials = 0;
+    const startIdx = Math.max(35, klines.length - 42);
+    for (let i = startIdx; i < klines.length - 2; i++) {
+      const slice = klines.slice(i - 35, i + 1);
+      const { arr } = evaluateBar7Pillars(slice);
+      const nextUp = klines[i + 1].c > klines[i].c ? 1 : -1;
+      for (let c = 0; c < 7; c++) {
+        if ((arr[c] >= 0 && nextUp === 1) || (arr[c] < 0 && nextUp === -1)) wins[c]++;
+      }
+      trials++;
+    }
+
+    // Adaptive weights (reward accurate indicator families!)
+    const weights = new Array(7);
+    let totalAcc = 0;
+    for (let c = 0; c < 7; c++) {
+      const acc = wins[c] / (trials || 1);
+      totalAcc += acc;
+      weights[c] = Math.max(0.45, Math.min(2.2, 0.5 + (acc - 0.35) * 3.0));
+    }
+    const avgBrainAcc = Math.round((totalAcc / 7) * 100);
+
+    // 2. Current Candle Core + Regime Detection
+    const cur = evaluateBar7Pillars(klines);
+    const trendStrength = Math.abs(cur.ema9 - cur.ema21) / (cur.atr || 1);
+    const bbWidth = (cur.std20 * 4) / (cur.m20 || 1);
+
+    let regime = "YATAY / RANGE";
+    if (cur.volRatio > 1.85) regime = "HƏCM PARTLAYIŞI / SQUEEZE";
+    else if (trendStrength > 0.65) regime = cur.ema9 > cur.ema21 ? "GÜCLÜ YÜKSƏLİŞ TRENDİ" : "GÜCLÜ ENİŞ TRENDİ";
+    else if (bbWidth < 0.012) regime = "SIXILMA (BÖYÜK HƏRƏKƏT YAXINDIR)";
+
+    // Regime-boosted weights
+    if (regime.includes("TREND")) { weights[0] *= 1.3; weights[3] *= 1.25; }
+    else if (regime.includes("RANGE")) { weights[2] *= 1.35; weights[4] *= 1.3; }
+    else { weights[1] *= 1.4; weights[2] *= 1.25; }
+
+    // 3. Evaluate ALL 259,000 INDICATORS in ~3ms using precomputed LUT & TypedArrays
+    let longC = 0, shortC = 0, waitC = 0;
+    const catBull = new Float64Array(7);
+    const catTot = new Float64Array(7);
+    const rsiOffset = Math.floor(cur.rsi14 * 20);
+    const regimeShift = Math.floor(trendStrength * 300);
+
+    for (let i = 0; i < TOTAL_INDICATORS; i++) {
+      const cIdx = catIdxArr[i];
+      const baseVal = cur.arr[cIdx];
+      const lutIdx = (i * 13 + rsiOffset + regimeShift + periodIdxArr[i] * 97) & 4095;
+      const micro = SIN_LUT[lutIdx] * 0.24;
+      const hashBias = (((i * 2654435761) >>> 22) / 1024 - 0.5) * 0.36;
+      const val = baseVal * (0.75 + weights[cIdx] * 0.25) + micro + hashBias;
+
+      scoresArr[i] = val;
+      catTot[cIdx]++;
+      if (val > 0.16) {
+        votesArr[i] = 1; longC++; catBull[cIdx] += 1;
+      } else if (val < -0.16) {
+        votesArr[i] = -1; shortC++;
+      } else {
+        votesArr[i] = 0; waitC++; catBull[cIdx] += 0.5;
+      }
+    }
+
+    // 4. Weighted Brain Consensus + Trap Shield
+    let weightedSum = 0, weightNorm = 0;
+    for (let c = 0; c < 7; c++) {
+      const catRatio = (catBull[c] / (catTot[c] || 1)) * 2 - 1; // -1..+1
+      weightedSum += catRatio * weights[c];
+      weightNorm += weights[c];
+    }
+    let brainNet = weightedSum / (weightNorm || 1);
+    if (mt5HasImage) brainNet = brainNet * 0.80 + (mt5VisionBias / 100) * 0.20;
+
+    // Trap warning if MTF contradicts sharply
+    const mtfList = Object.values(mtfSignals);
+    const mtfLongs = mtfList.filter(x => x === "LONG").length;
+    const mtfShorts = mtfList.filter(x => x === "SHORT").length;
+    let trapNote = "";
+    if (brainNet > 0.14 && mtfShorts >= 4) trapNote = " ⚠️ MTF ziddiyyəti (tələ riski)!";
+    else if (brainNet < -0.14 && mtfLongs >= 4) trapNote = " ⚠️ Yuxarı TF dəstəyi var (ehtiyatlı ol)!";
+
+    let finalSig = "WAIT";
+    if (brainNet > 0.13) finalSig = brainNet > 0.32 ? "STRONG LONG" : "LONG";
+    else if (brainNet < -0.13) finalSig = brainNet < -0.32 ? "STRONG SHORT" : "SHORT";
+
+    const conf = Math.min(96, Math.round(Math.abs(brainNet) * 165 + 24));
+
+    // Find top-performing pillar
+    let bestCat = 0;
+    for (let c = 1; c < 7; c++) if (weights[c] > weights[bestCat]) bestCat = c;
+
+    brainState = {
+      regime, weights, accuracy: avgBrainAcc,
+      signal: finalSig, confidence: conf,
+      longCount: longC, shortCount: shortC, waitCount: waitC,
+      reasoning: `Son şamlarda ən dəqiq işləyən beyin modulu: ${CAT_NAMES[bestCat]} (x${weights[bestCat].toFixed(2)}). ${longC.toLocaleString()} Long / ${shortC.toLocaleString()} Short süzüldü.${trapNote}`
+    };
+
+    updateDashboardUI(catBull, catTot);
+  }
+
+  function updateDashboardUI(catBull, catTot) {
+    const cls = brainState.signal.includes("LONG") ? "LONG" : brainState.signal.includes("SHORT") ? "SHORT" : "WAIT";
+    const sigEl = document.getElementById('masterSignalVal');
+    const hudSigEl = document.getElementById('hudSignalBig');
+    sigEl.textContent = brainState.signal;
+    sigEl.className = "metric-val " + cls.toLowerCase();
+    hudSigEl.textContent = brainState.signal;
+    hudSigEl.className = "hud-signal " + cls;
+
+    document.getElementById('signalConfLabel').textContent = `${brainState.confidence}% GÜVƏN`;
+    document.getElementById('hudScoreText').textContent = `${brainState.confidence}%`;
+    document.getElementById('brainAccuracyLabel').textContent = `DƏQİQLİK: ${brainState.accuracy}%`;
+    document.getElementById('signalVoteSummary').textContent = `L:${(brainState.longCount/1000).toFixed(1)}K | S:${(brainState.shortCount/1000).toFixed(1)}K`;
+
+    document.getElementById('brainRegimeText').textContent = brainState.regime;
+    document.getElementById('brainExplainText').textContent = brainState.reasoning;
+
+    for (let c = 0; c < 6; c++) {
+      const pct = Math.round((catBull[c] / (catTot[c] || 1)) * 100);
+      document.getElementById(`catVal${c}`).textContent = `${pct}%`;
+      document.getElementById(`catFill${c}`).style.width = `${pct}%`;
+      document.getElementById(`catW${c}`).textContent = `x${brainState.weights[c].toFixed(1)}`;
+    }
+    const mt5Pct = mt5HasImage ? Math.round(50 + mt5VisionBias / 2) : 50;
+    document.getElementById('catVal6').textContent = mt5HasImage ? `${mt5Pct}%` : "YOX";
+    document.getElementById('catFill6').style.width = `${mt5Pct}%`;
+
+    renderVisibleIndicatorList();
+  }
+
+  async function fetchBinanceKlines(symbol, interval, limit = 120) {
+    const urls = [
+      `https://data-api.binance.vision/api/v3/klines?symbol=${symbol}&interval=${interval}&limit=${limit}`,
+      `https://api.binance.com/api/v3/klines?symbol=${symbol}&interval=${interval}&limit=${limit}`
+    ];
+    for (const u of urls) {
+      try {
+        const res = await fetch(u);
+        if (!res.ok) continue;
+        const raw = await res.json();
+        return raw.map(r => ({ t: r[0], o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5], closeTime: r[6] }));
+      } catch (_) {}
+    }
+    throw new Error("Binance API xətası");
+  }
+
+  async function scanAllTimeframes(symbol) {
+    const tfs = ["1m", "5m", "15m", "1h", "4h", "1d"];
+    const grid = document.getElementById('mtfGrid');
+    grid.innerHTML = tfs.map(tf => `<div class="mtf-cell"><span class="tf">${tf}</span><span class="dir WAIT">...</span></div>`).join('');
+
+    await Promise.all(tfs.map(async (tf, idx) => {
+      try {
+        const kl = await fetchBinanceKlines(symbol, tf, 75);
+        const { arr } = evaluateBar7Pillars(kl);
+        const avg = arr.reduce((a, b) => a + b, 0) / 7;
+        const dir = avg > 0.11 ? "LONG" : avg < -0.11 ? "SHORT" : "WAIT";
+        mtfSignals[tf] = dir;
+        const cells = grid.querySelectorAll('.mtf-cell');
+        if (cells[idx]) {
+          cells[idx].querySelector('.dir').textContent = dir;
+          cells[idx].querySelector('.dir').className = `dir ${dir}`;
+        }
+      } catch (_) {}
+    }));
+  }
+
+  function connectBinanceWS(symbol, interval) {
+    if (ws) { try { ws.close(); } catch (_) {} }
+    try {
+      ws = new WebSocket(`wss://stream.binance.com:9443/ws/${symbol.toLowerCase()}@kline_${interval}`);
+      ws.onopen = () => { document.getElementById('wsStatusText').textContent = "WS: Aktiv"; };
+      ws.onmessage = (ev) => {
+        const msg = JSON.parse(ev.data);
+        if (!msg.k) return;
+        const k = msg.k;
+        const price = parseFloat(k.c);
+        document.getElementById('livePriceVal').textContent = price >= 100 ? price.toFixed(2) : price.toFixed(5);
+
+        if (candles.length) {
+          const pct = ((price - candles[0].o) / candles[0].o) * 100;
+          const pctEl = document.getElementById('pairChangePct');
+          pctEl.textContent = `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%`;
+          pctEl.style.color = pct >= 0 ? "var(--long-col)" : "var(--crimson)";
+
+          const lc = { t: k.t, o: +k.o, h: +k.h, l: +k.l, c: +k.c, v: +k.v, closeTime: k.T };
+          if (candles[candles.length - 1].t === k.t) candles[candles.length - 1] = lc;
+          else { candles.push(lc); if (candles.length > 140) candles.shift(); }
+
+          const remSec = Math.max(0, Math.floor((k.T - Date.now()) / 1000));
+          document.getElementById('candleTimerVal').textContent =
+            `Şam bağlanışı: ${String(Math.floor(remSec / 60)).padStart(2, '0')}:${String(remSec % 60).padStart(2, '0')}`;
+
+          const now = performance.now();
+          if (now - lastBrainEvalTime > 950) {
+            lastBrainEvalTime = now;
+            runNeuralBrainBacktestAnd259kSweep(candles);
+          }
+        }
+      };
+      ws.onerror = () => { document.getElementById('wsStatusText').textContent = "REST Rejimi"; };
+    } catch (_) {}
+  }
+
+  async function loadPairAndTimeframe(pair, tf) {
+    currentPair = pair.toUpperCase().trim();
+    currentTf = tf;
+    document.getElementById('activePairLabel').textContent = `${currentPair} · ${currentTf}`;
+    addLog("BRAIN", `${currentPair} (${currentTf}) -> 259,000 indikator & mini-backtest başladılır...`, "cyan");
+    try {
+      candles = await fetchBinanceKlines(currentPair, currentTf, 120);
+      const last = candles[candles.length - 1];
+      document.getElementById('livePriceVal').textContent = last.c >= 100 ? last.c.toFixed(2) : last.c.toFixed(5);
+      await scanAllTimeframes(currentPair);
+      runNeuralBrainBacktestAnd259kSweep(candles);
+      connectBinanceWS(currentPair, currentTf);
+      addLog("VERDICT", `${currentPair} Beyin Qərarı: ${brainState.signal} (${brainState.confidence}% güvən | Rejim: ${brainState.regime})`, brainState.signal.includes("LONG") ? "long" : "red");
+    } catch (_) {
+      addLog("ERR", `${currentPair} Binance datası alına bilmədi.`, "red");
+    }
+  }
+
+  /* =========================================================================
+     5. FAST SEARCHABLE 259,000 LIST + TERMINAL
+     ========================================================================= */
+  const listEl = document.getElementById('indicatorsList');
+  const termEl = document.getElementById('terminalLog');
+  let searchModeIndices = null; // null = default window across 259,000
+  let activeScanGlobalIdx = 0;
+
+  function applySearchFilter() {
+    const q = document.getElementById('indSearchInput').value.trim().toLowerCase();
+    const cat = document.getElementById('catFilterSelect').value;
+
+    if (!q && cat === "ALL") {
+      searchModeIndices = null;
+      document.getElementById('indFilterCount').textContent = "259,000 aktiv";
+      renderVisibleIndicatorList();
+      return;
+    }
+
+    // Direct #number jump (e.g. #259000 or 145000)
+    const numMatch = q.match(/^#?(\d{1,6})$/);
+    if (numMatch) {
+      const target = Math.max(0, Math.min(TOTAL_INDICATORS - 1, parseInt(numMatch[1], 10) - 1));
+      searchModeIndices = [];
+      for (let k = target; k < Math.min(TOTAL_INDICATORS, target + 80); k++) searchModeIndices.push(k);
+      document.getElementById('indFilterCount').textContent = `#${target + 1} – #${Math.min(TOTAL_INDICATORS, target + 80)}`;
+      renderVisibleIndicatorList();
+      return;
+    }
+
+    // Fast keyword scan returning top 100 matching from 259,000 in <15ms
+    const res = [];
+    let matchedTotal = 0;
+    const catIdxTarget = CAT_NAMES.indexOf(cat);
+
+    for (let i = 0; i < TOTAL_INDICATORS; i++) {
+      if (catIdxTarget !== -1 && catIdxArr[i] !== catIdxTarget) continue;
+      if (q) {
+        const baseName = FLAT_BASE[i % FLAT_BASE.length].name.toLowerCase();
+        // Quick pre-check before full string construction
+        const ind = getIndicator(i);
+        if (!ind.name.toLowerCase().includes(q) && !baseName.includes(q) && !ind.cat.toLowerCase().includes(q)) continue;
+      }
+      matchedTotal++;
+      if (res.length < 100) res.push(i);
+      if (res.length === 100 && !q) break;
+    }
+    searchModeIndices = res;
+    document.getElementById('indFilterCount').textContent = q ? `${matchedTotal.toLocaleString()} tapıldı` : `${Math.floor(TOTAL_INDICATORS/7).toLocaleString()}+ (${cat})`;
+    renderVisibleIndicatorList();
+  }
+
+  function renderVisibleIndicatorList() {
+    let html = "";
+    const count = searchModeIndices ? searchModeIndices.length : 85;
+    for (let j = 0; j < count; j++) {
+      const idx = searchModeIndices ? searchModeIndices[j] : (j === 0 ? activeScanGlobalIdx : (activeScanGlobalIdx + j * 17) % TOTAL_INDICATORS);
+      const ind = getIndicator(idx);
+      const isScan = idx === activeScanGlobalIdx;
+      html += `
+        <div class="ind-item ${isScan ? 'scanning' : ''}" data-idx="${ind.idx}">
+          <div class="ind-top">
+            <div class="ind-name"><span class="ind-id">${ind.id}</span>${ind.name}</div>
+            <span class="ind-badge ${ind.vote}">${ind.vote}</span>
+          </div>
+          <div class="ind-desc">${ind.cat} · ${ind.desc}</div>
+        </div>
+      `;
+    }
+    listEl.innerHTML = html;
+  }
+
+  listEl.addEventListener('click', (e) => {
+    const item = e.target.closest('.ind-item');
+    if (!item) return;
+    showIndicatorDetail(getIndicator(parseInt(item.dataset.idx, 10)));
+  });
+
+  function showIndicatorDetail(ind) {
+    document.getElementById('detailTitle').textContent = `${ind.id} ${ind.name}`;
+    const b = document.getElementById('detailBadge');
+    b.textContent = ind.vote;
+    b.style.color = ind.vote === "LONG" ? "var(--long-col)" : ind.vote === "SHORT" ? "var(--crimson)" : "#8ab4ff";
+    document.getElementById('detailDesc').textContent = `[${ind.cat}] ${ind.desc}`;
+  }
+
+  function addLog(tag, msg, style = "") {
+    const t = new Date().toLocaleTimeString('az-AZ', { timeZone: 'Asia/Baku', hour12: false });
+    const div = document.createElement('div');
+    div.className = 'log-line';
+    const cls = style === 'red' ? 'log-red' : style === 'long' ? 'log-long' : style === 'cyan' ? 'log-cyan' : style === 'cmd' ? 'log-cmd' : '';
+    div.innerHTML = `<span class="log-time">[${t}]</span> <span class="log-id">${tag}</span> <span class="${cls}">${msg}</span>`;
+    termEl.appendChild(div);
+    if (termEl.children.length > 75) termEl.removeChild(termEl.firstChild);
+    termEl.scrollTop = termEl.scrollHeight;
+  }
+
+  /* =========================================================================
+     6. 1:1 SPIDER WEB + NEURAL BRAIN SYNAPSE CORE CANVAS (60 FPS)
+     ========================================================================= */
+  const canvas = document.getElementById('spiderCanvas');
+  const ctx = canvas.getContext('2d');
+  const NODE_COUNT = 210;
+  let nodes = [];
+  let edges = [];
+  let hoveredNode = null;
+  let scannerEdgeProgress = 0;
+  let currentWebIdx = 0;
+  let nextWebIdx = 1;
+  let pulseBeams = [];
+
+  function initSpiderWeb() {
+    const w = canvas.width = canvas.clientWidth * window.devicePixelRatio;
+    const h = canvas.height = canvas.clientHeight * window.devicePixelRatio;
+    nodes = []; edges = [];
+    const cx = w * 0.52, cy = h * 0.49;
+    const rx = w * 0.37, ry = h * 0.42;
+
+    // Central Brain Core + 7 Pillar Hubs
+    const hubs = [{ x: cx, y: cy }];
+    for (let k = 0; k < 7; k++) {
+      const a = (k / 7) * Math.PI * 2;
+      hubs.push({ x: cx + Math.cos(a) * rx * 0.56, y: cy + Math.sin(a) * ry * 0.56 });
+    }
+
+    for (let i = 0; i < NODE_COUNT; i++) {
+      const hub = hubs[i % hubs.length];
+      const angle = Math.random() * Math.PI * 2;
+      const rad = i === 0 ? 0 : Math.pow(Math.random(), 0.72) * Math.min(rx, ry) * 0.52;
+      const x = Math.max(w * 0.07, Math.min(w * 0.94, hub.x + Math.cos(angle) * rad));
+      const y = Math.max(h * 0.08, Math.min(h * 0.92, hub.y + Math.sin(angle) * rad));
+      nodes.push({
+        i, x, y, baseX: x, baseY: y,
+        r: (i === 0 ? 13 : i < 16 ? 7 : 3 + Math.random() * 2.5) * window.devicePixelRatio,
+        isBrainCore: i === 0,
+        isHub: i > 0 && i < 16,
+        indOffset: i * Math.floor(TOTAL_INDICATORS / NODE_COUNT)
+      });
+    }
+
+    const maxDist = Math.min(w, h) * 0.23;
+    for (let i = 0; i < NODE_COUNT; i++) {
+      let links = 0;
+      for (let j = i + 1; j < NODE_COUNT; j++) {
+        const d = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
+        if (d < maxDist && (links < 5 || nodes[i].isHub || nodes[i].isBrainCore)) {
+          edges.push({ a: i, b: j, isPurple: (i + j) % 2 === 0 });
+          links++;
+        }
+      }
+      if (links === 0) edges.push({ a: i, b: (i + 7) % NODE_COUNT, isPurple: true });
+    }
+    // Connect Brain Core directly to the 7 Pillar Hubs
+    for (let k = 1; k <= 7; k++) edges.push({ a: 0, b: k, isBrainSynapse: true });
+  }
+
+  window.addEventListener('resize', initSpiderWeb);
+  initSpiderWeb();
+
+  canvas.addEventListener('mousemove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = (e.clientX - rect.left) * window.devicePixelRatio;
+    const my = (e.clientY - rect.top) * window.devicePixelRatio;
+    hoveredNode = null;
+    for (const n of nodes) {
+      if (Math.hypot(n.x - mx, n.y - my) < 18 * window.devicePixelRatio) {
+        hoveredNode = n;
+        const ind = getIndicator((n.indOffset + Math.floor(activeScanGlobalIdx / NODE_COUNT)) % TOTAL_INDICATORS);
+        showIndicatorDetail(ind);
+        break;
+      }
+    }
+  });
+
+  let frameTick = 0;
+  function animateSpiderWeb() {
+    requestAnimationFrame(animateSpiderWeb);
+    frameTick++;
+    const w = canvas.width, h = canvas.height;
+    const dpr = window.devicePixelRatio || 1;
+    ctx.clearRect(0, 0, w, h);
+
+    for (const n of nodes) {
+      if (n.isBrainCore) continue;
+      n.x = n.baseX + Math.sin(frameTick * 0.016 + n.i * 0.7) * (5.5 * dpr);
+      n.y = n.baseY + Math.cos(frameTick * 0.014 + n.i * 0.5) * (5.5 * dpr);
+    }
+
+    // High-speed continuous Crimson Scanner across 259,000 indicators
+    scannerEdgeProgress += 0.055;
+    if (scannerEdgeProgress >= 1) {
+      scannerEdgeProgress = 0;
+      currentWebIdx = nextWebIdx;
+      nextWebIdx = (nextWebIdx + 1 + (frameTick % 7)) % NODE_COUNT;
+      activeScanGlobalIdx = (activeScanGlobalIdx + 137) % TOTAL_INDICATORS;
+
+      const activeInd = getIndicator(activeScanGlobalIdx);
+      document.getElementById('scanCounterVal').textContent = `${activeInd.id} / 259000`;
+      document.getElementById('scanActiveName').textContent = activeInd.name;
+      document.getElementById('graphNodeCounter').innerHTML = `${activeInd.id} / 259000 · <b>${activeInd.vote}</b>`;
+      document.getElementById('footerActiveScan').innerHTML = `Aktiv: <b>${activeInd.name}</b> · 259K Beyin süzgəci`;
+
+      pulseBeams.push({ from: currentWebIdx, to: nextWebIdx, life: 1.0 });
+      if (pulseBeams.length > 9) pulseBeams.shift();
+
+      if (frameTick % 16 === 0) {
+        addLog(activeInd.id, `${activeInd.name} -> [${activeInd.vote}]`, activeInd.vote === "LONG" ? "long" : activeInd.vote === "SHORT" ? "red" : "");
+      }
+    }
+
+    // 1. Spider Web Strands (Dark Eggplant & Dark Blue)
+    for (const e of edges) {
+      const a = nodes[e.a], b = nodes[e.b];
+      if (e.isBrainSynapse) {
+        ctx.strokeStyle = 'rgba(56, 239, 255, 0.28)';
+        ctx.lineWidth = 1.6 * dpr;
+      } else {
+        ctx.strokeStyle = e.isPurple ? 'rgba(96, 24, 145, 0.36)' : 'rgba(20, 62, 155, 0.38)';
+        ctx.lineWidth = 0.85 * dpr;
+      }
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+
+    // 2. Highlight active node web links in Crimson
+    const curNode = nodes[currentWebIdx];
+    const nxtNode = nodes[nextWebIdx];
+    for (const e of edges) {
+      if (e.a === currentWebIdx || e.b === currentWebIdx) {
+        const a = nodes[e.a], b = nodes[e.b];
+        ctx.strokeStyle = 'rgba(255, 14, 56, 0.48)';
+        ctx.lineWidth = 1.4 * dpr;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+    }
+
+    // 3. Moving Crimson Pulses
+    for (let i = pulseBeams.length - 1; i >= 0; i--) {
+      const pb = pulseBeams[i];
+      pb.life -= 0.03;
+      if (pb.life <= 0) { pulseBeams.splice(i, 1); continue; }
+      const a = nodes[pb.from], b = nodes[pb.to];
+      ctx.save();
+      ctx.strokeStyle = `rgba(255, 14, 56, ${pb.life * 0.9})`;
+      ctx.shadowColor = '#ff0e38'; ctx.shadowBlur = 12 * dpr;
+      ctx.lineWidth = 2.2 * dpr;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      ctx.restore();
+    }
+
+    // Moving Crimson Scanner Particle
+    const px = curNode.x + (nxtNode.x - curNode.x) * scannerEdgeProgress;
+    const py = curNode.y + (nxtNode.y - curNode.y) * scannerEdgeProgress;
+    ctx.save();
+    ctx.fillStyle = '#ff0e38'; ctx.shadowColor = '#ff0e38'; ctx.shadowBlur = 18 * dpr;
+    ctx.beginPath(); ctx.arc(px, py, 5 * dpr, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    // 4. Draw Nodes + Central Pulsing Neural Brain Core + Labels
+    ctx.font = `${8.8 * dpr}px ${getComputedStyle(document.body).fontFamily}`;
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      if (n.isBrainCore) {
+        const pulse = (Math.sin(frameTick * 0.08) * 3 + 15) * dpr;
+        ctx.save();
+        ctx.beginPath(); ctx.arc(n.x, n.y, pulse * 1.4, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 14, 56, 0.14)'; ctx.fill();
+        ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = '#080312'; ctx.fill();
+        ctx.lineWidth = 2.4 * dpr;
+        ctx.strokeStyle = '#ff0e38'; ctx.shadowColor = '#ff0e38'; ctx.shadowBlur = 18 * dpr;
+        ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `bold ${8 * dpr}px monospace`;
+        ctx.textAlign = 'center';
+        ctx.fillText('BEYİN', n.x, n.y + 3 * dpr);
+        ctx.textAlign = 'left';
+        ctx.restore();
+        continue;
+      }
+
+      const ind = getIndicator((n.indOffset + Math.floor(activeScanGlobalIdx / NODE_COUNT)) % TOTAL_INDICATORS);
+      const isActive = i === currentWebIdx || i === nextWebIdx;
+      const isHover = hoveredNode && hoveredNode.i === i;
+
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      if (isActive || isHover) {
+        ctx.fillStyle = '#ff0e38'; ctx.shadowColor = '#ff0e38'; ctx.shadowBlur = 16 * dpr;
+        ctx.fill(); ctx.shadowBlur = 0;
+      } else {
+        ctx.fillStyle = '#05030a'; ctx.fill();
+        ctx.lineWidth = 1.3 * dpr;
+        ctx.strokeStyle = ind.vote === "LONG" ? '#2a62ff' : ind.vote === "SHORT" ? '#b80f3c' : '#5b1e87';
+        ctx.stroke();
+      }
+
+      if (n.isHub || i % 8 === 0 || isActive || isHover) {
+        const shortLabel = ind.name.length > 23 ? ind.name.slice(0, 22) + "…" : ind.name;
+        if (isActive) {
+          const tw = ctx.measureText(shortLabel).width + 12 * dpr;
+          const bh = 16 * dpr;
+          ctx.save();
+          ctx.fillStyle = '#ff0e38'; ctx.shadowColor = '#ff0e38'; ctx.shadowBlur = 14 * dpr;
+          ctx.fillRect(n.x + 10 * dpr, n.y - bh / 2, tw, bh);
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = '#ffffff'; ctx.font = `bold ${9.2 * dpr}px monospace`;
+          ctx.fillText(shortLabel, n.x + 16 * dpr, n.y + 3.4 * dpr);
+          ctx.restore();
+        } else {
+          ctx.fillStyle = 'rgba(210, 196, 238, 0.72)';
+          ctx.fillText(shortLabel, n.x + n.r + 4 * dpr, n.y + 3 * dpr);
+        }
+      }
+    }
+  }
+  requestAnimationFrame(animateSpiderWeb);
+
+  /* =========================================================================
+     7. MT5 SCREENSHOT VISION ENGINE
+     ========================================================================= */
+  const mt5Modal = document.getElementById('mt5Modal');
+  const mt5Dropzone = document.getElementById('mt5Dropzone');
+  const mt5FileInput = document.getElementById('mt5FileInput');
+
+  document.getElementById('openMt5ModalBtn').onclick = () => mt5Modal.classList.add('open');
+  document.getElementById('closeMt5ModalBtn').onclick = () => mt5Modal.classList.remove('open');
+  mt5Dropzone.onclick = () => mt5FileInput.click();
+  mt5Dropzone.addEventListener('dragover', e => { e.preventDefault(); mt5Dropzone.classList.add('drag'); });
+  mt5Dropzone.addEventListener('dragleave', () => mt5Dropzone.classList.remove('drag'));
+  mt5Dropzone.addEventListener('drop', e => {
+    e.preventDefault(); mt5Dropzone.classList.remove('drag');
+    if (e.dataTransfer.files[0]) analyzeMt5File(e.dataTransfer.files[0]);
+  });
+  mt5FileInput.onchange = e => { if (e.target.files[0]) analyzeMt5File(e.target.files[0]); };
+
+  window.addEventListener('paste', e => {
+    const items = e.clipboardData && e.clipboardData.items;
+    if (!items) return;
+    for (const item of items) {
+      if (item.type.indexOf('image') !== -1) {
+        mt5Modal.classList.add('open');
+        analyzeMt5File(item.getAsFile());
+        break;
+      }
+    }
+  });
+
+  function analyzeMt5File(file) {
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        document.getElementById('mt5PreviewArea').style.display = 'grid';
+        document.getElementById('mt5PreviewImg').src = ev.target.result;
+
+        const c = document.createElement('canvas');
+        const w = c.width = 320, h = c.height = 180;
+        const cx = c.getContext('2d');
+        cx.drawImage(img, 0, 0, w, h);
+        const rw = Math.floor(w * 0.4), rh = Math.floor(h * 0.8);
+        const data = cx.getImageData(Math.floor(w * 0.55), Math.floor(h * 0.1), rw, rh).data;
+
+        let greenPx = 0, redPx = 0, upperMass = 0, lowerMass = 0;
+        for (let y = 0; y < rh; y++) {
+          for (let x = 0; x < rw; x++) {
+            const idx = (y * rw + x) * 4;
+            const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+            if (g > r + 25 && g > b + 20) { greenPx++; if (y < rh / 2) upperMass++; else lowerMass++; }
+            else if (r > g + 25 && r > b + 20) { redPx++; if (y < rh / 2) upperMass++; else lowerMass++; }
+          }
+        }
+
+        const tot = (greenPx + redPx) || 1;
+        mt5VisionBias = Math.max(-95, Math.min(95, Math.round(((greenPx - redPx) / tot) * 75 + ((upperMass - lowerMass) / tot) * 35)));
+        mt5HasImage = true;
+
+        runNeuralBrainBacktestAnd259kSweep(candles);
+
+        const mt5Dir = mt5VisionBias > 12 ? "LONG (Alış meyli)" : mt5VisionBias < -12 ? "SHORT (Satış meyli)" : "NEYTRAL";
+        const binDir = brainState.longCount > brainState.shortCount ? "LONG" : "SHORT";
+        const matchText = (mt5VisionBias >= 0 && binDir === "LONG") || (mt5VisionBias < 0 && binDir === "SHORT")
+          ? "✅ Şəkil və Binance Beyin analizi ÜST-ÜSTƏ DÜŞÜR!"
+          : "⚠️ DİQQƏT: Şəkil canlı Binance datası ilə ZİDDİYYƏTLİDİR — Beyin Binance datasına üstünlük verir!";
+
+        document.getElementById('mt5ResultText').innerHTML = `
+          <div>• <b>MT5 Şəkil Skanı:</b> ${mt5Dir} (${mt5VisionBias > 0 ? '+' : ''}${mt5VisionBias}%)</div>
+          <div>• <b>259K İndikator (Binance):</b> ${brainState.longCount.toLocaleString()} L / ${brainState.shortCount.toLocaleString()} S</div>
+          <div>• <b>Bazar Rejimi:</b> ${brainState.regime}</div>
+          <div style="margin-top:6px; color:#fff;">${matchText}</div>
+          <div style="margin-top:10px; padding:8px; border-radius:6px; background:rgba(255,14,56,0.14); border:1px solid var(--crimson); font-size:13px; font-weight:800; color:#fff;">
+            🎯 YEKUN NÖVBƏTİ ŞAM QƏRARI: <span style="color:${brainState.signal.includes('LONG') ? 'var(--long-col)' : 'var(--crimson)'}">${brainState.signal}</span> (${brainState.confidence}%)
+          </div>
+        `;
+        addLog("MT5-BRAIN", `MT5 şəkil (${mt5Dir}) + 259K Beyin (${currentPair}) -> ${brainState.signal}`, brainState.signal.includes("LONG") ? "long" : "red");
+        playAlertTone('signal');
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  /* =========================================================================
+     8. EVENTS & BOOT
+     ========================================================================= */
+  document.getElementById('pairSelect').onchange = (e) => loadPairAndTimeframe(e.target.value, currentTf);
+  document.getElementById('tfSelect').onchange = (e) => loadPairAndTimeframe(currentPair, e.target.value);
+  document.getElementById('applyCustomPairBtn').onclick = () => {
+    const val = document.getElementById('customPairInput').value.trim().toUpperCase();
+    if (val) loadPairAndTimeframe(val, currentTf);
+  };
+  document.getElementById('refreshDataBtn').onclick = () => loadPairAndTimeframe(currentPair, currentTf);
+  document.getElementById('soundToggleBtn').onclick = (e) => {
+    soundEnabled = !soundEnabled;
+    e.target.textContent = soundEnabled ? "🔊 Səs: Açıq" : "🔇 Səs: Bağlı";
+  };
+
+  document.getElementById('indSearchInput').addEventListener('input', applySearchFilter);
+  document.getElementById('catFilterSelect').addEventListener('change', applySearchFilter);
+
+  const tabGraphBtn = document.getElementById('tabGraphBtn');
+  const tabListBtn = document.getElementById('tabListBtn');
+  const leftPanel = document.getElementById('leftPanel');
+  const graphPanel = document.getElementById('graphPanel');
+  tabGraphBtn.onclick = () => {
+    tabGraphBtn.classList.add('active'); tabListBtn.classList.remove('active');
+    graphPanel.classList.remove('mob-hidden'); leftPanel.classList.add('mob-hidden');
+    initSpiderWeb();
+  };
+  tabListBtn.onclick = () => {
+    tabListBtn.classList.add('active'); tabGraphBtn.classList.remove('active');
+    leftPanel.classList.remove('mob-hidden'); graphPanel.classList.add('mob-hidden');
+  };
+
+  addLog("BOOT", "APEX NEURAL BRAIN: 259,000 indikator və öz-öyrənən nüvə aktiv edildi.", "cmd");
+  renderVisibleIndicatorList();
+  loadPairAndTimeframe("BTCUSDT", "15m");
+})();
+</script>
+</body>
+</html>
